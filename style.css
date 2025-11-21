@@ -1,0 +1,247 @@
+/* 全局设置 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #333;
+    background-color: #fff;
+    line-height: 1.6;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 链接样式 */
+a {
+    text-decoration: none;
+    color: #2c3e50;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #3498db;
+}
+
+/* --- 左侧侧边栏 (Sidebar) --- */
+.sidebar {
+    width: 280px;
+    background-color: #f7f9fc; /* 浅灰背景 */
+    border-right: 1px solid #eaeaea;
+    padding: 40px 30px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    z-index: 1000;
+}
+
+.profile-container {
+    margin-bottom: 40px;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* 圆形头像 */
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.name {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.title {
+    font-size: 0.95rem;
+    color: #7f8c8d;
+    font-weight: 400;
+}
+
+/* 导航菜单 */
+.main-nav ul {
+    list-style: none;
+}
+
+.main-nav li {
+    margin-bottom: 15px;
+}
+
+.nav-link {
+    font-size: 1.1rem;
+    color: #555;
+    font-weight: 500;
+    display: block;
+}
+
+.nav-link:hover {
+    color: #000;
+    transform: translateX(5px); /* 悬停右移 */
+    transition: transform 0.2s;
+}
+
+/* 社交图标 */
+.social-links {
+    margin-top: auto; /* 推到底部 */
+    padding-top: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    font-size: 1.2rem;
+    color: #7f8c8d;
+}
+
+.social-links a:hover {
+    color: #333;
+}
+
+.footer-note {
+    font-size: 0.75rem;
+    color: #aaa;
+    margin-top: 15px;
+}
+
+/* --- 右侧内容区 (Main Content) --- */
+.content {
+    margin-left: 280px; /* 留出侧边栏空间 */
+    padding: 60px 80px;
+    width: 100%;
+    max-width: 1000px; /* 最大宽度限制 */
+}
+
+section {
+    margin-bottom: 60px;
+    padding-top: 20px;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f1f1f1;
+    color: #2c3e50;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 40px 0;
+}
+
+/* About 板块 */
+.lead {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.bio-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.bio-list li {
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.bio-list i {
+    margin-right: 10px;
+    color: #888;
+    width: 20px;
+    text-align: center;
+}
+
+/* --- Logo 墙 (Affiliations) - 已改为全彩 --- */
+.logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.logo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    group: 1; 
+}
+
+.logo-box {
+    width: 100%;
+    height: 100px; 
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+.logo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    /* 删除了 grayscale 滤镜，现在默认显示原色 */
+    transition: transform 0.3s ease; 
+}
+
+/* Logo 悬停特效 */
+.logo-item:hover .logo-box {
+    transform: translateY(-5px); /* 上浮效果 */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    border-color: #ddd;
+}
+
+.logo-name {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+}
+
+/* --- 移动端响应式 (Mobile) --- */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 30px;
+        border-right: none;
+        border-bottom: 1px solid #eaeaea;
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    .content {
+        margin-left: 0;
+        padding: 40px 20px;
+    }
+    
+    .nav-link:hover {
+        transform: none;
+    }
+}
